@@ -1,0 +1,8 @@
+HTTP/2 204 
+date: Tue, 15 Dec 2026 07:39:48 GMT
+access-control-allow-origin: https://dev.dfhw5i5mwaoke.amplifyapp.com
+access-control-allow-methods: DELETE,GET,OPTIONS,POST,PUT
+access-control-allow-headers: authorization,content-type,x-guest
+access-control-max-age: 600
+apigw-requestid: Iao-yic1Ai0EPmw=
+

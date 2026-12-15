@@ -1,0 +1,15 @@
+
+  build/index.js  1.1mb ⚠️
+
+⚡ Done in 68ms
+Crave-dev-Hosting S3::Bucket, S3::BucketPolicy, Amplify::App, Amplify::Branch
+Crave-dev-Service Cognito::UserPool, Cognito::UserPoolClient, Cognito::UserPoolGroup, Cognito::UserPoolGroup, DynamoDB::Table, Logs::LogGroup, IAM::Role, IAM::Policy, Lambda::Function, ApiGatewayV2::Api, ApiGatewayV2::Integration, ApiGatewayV2::Route, ApiGatewayV2::Stage, Lambda::Permission, CloudWatch::Alarm
+
+Waiting for changeset to be created..
+
+No changes to deploy. Stack Crave-dev-Hosting is up to date
+
+Waiting for changeset to be created..
+Waiting for stack create/update to complete
+Successfully created/updated stack - Crave-dev-Service
+{"ok":true,"mode":"Demonstration"}

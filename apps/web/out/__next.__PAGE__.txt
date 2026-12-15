@@ -1,0 +1,27 @@
+1:"$Sreact.fragment"
+2:I[9630,[],""]
+3:I[1380,[],""]
+7:I[671,[],"ClientPageRoot"]
+8:"static/chunks/814-e33e3a3308ed41bb.js"
+9:"static/chunks/app/page-2f21b5e35b726a5b.js"
+a:I[9941,["814","$8","974","$9"],"default"]
+d:I[887,[],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[887,[],"$11"]
+13:"MetadataBoundary"
+14:I[887,[],"$13"]
+15:I[214,[],"IconMark"]
+:HL["/_next/static/css/9fd4e50e9b18d59c.css","style"]
+5:X
+6:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L7",null,{"Component":"$a","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@b","$@c"]}}],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$5"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/9fd4e50e9b18d59c.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[["$","main",null,{"children":[["$","h1",null,{"children":"We couldn’t find that page."}],["$","a",null,{"href":"/","children":"Return home"}]]}],[]]}]}]}]]}],"p":"$@4","v":null,"s":"$5"},"c":"$Q6"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Crave | Less deciding. More enjoying."}],["$","meta","1",{"name":"description","content":"Find a meal in Yerevan that fits your cravings, time and budget."}],["$","link","2",{"rel":"icon","href":"/icon.svg?49ba977551821662","type":"image/svg+xml","sizes":"any"}],["$","$L15","3",{}]]}]}],null]}],null]}],"p":"$@16","v":null,"s":"$5"}},"u":"$@17","b":"387djRv5_1ovWPSUHKNtn"}
+b:{}
+c:"$6:0:1:d:r:props:children:0:props:serverProvidedParams:params"
+f:null
+5:300
+17:true
+5:C
+4:"$undefined"
+16:"$undefined"
+10:"$undefined"

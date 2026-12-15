@@ -1,0 +1,20 @@
+{
+  "../../node_modules/amazon-cognito-identity-js/dist/chunk-UKDQ4GUH.js -> ./BigInteger-QWBFNGJE.js": {
+    "id": "../../node_modules/amazon-cognito-identity-js/dist/chunk-UKDQ4GUH.js -> ./BigInteger-QWBFNGJE.js",
+    "files": [
+      "static/chunks/_app-pages-browser_node_modules_amazon-cognito-identity-js_dist_BigInteger-QWBFNGJE_js.js"
+    ]
+  },
+  "../../node_modules/amazon-cognito-identity-js/dist/chunk-UKDQ4GUH.js -> ./passkey-XNXB6F7J.js": {
+    "id": "../../node_modules/amazon-cognito-identity-js/dist/chunk-UKDQ4GUH.js -> ./passkey-XNXB6F7J.js",
+    "files": [
+      "static/chunks/_app-pages-browser_node_modules_amazon-cognito-identity-js_dist_passkey-XNXB6F7J_js.js"
+    ]
+  },
+  "app/client.ts -> amazon-cognito-identity-js": {
+    "id": "app/client.ts -> amazon-cognito-identity-js",
+    "files": [
+      "static/chunks/_app-pages-browser_node_modules_amazon-cognito-identity-js_dist_index_js.js"
+    ]
+  }
+}
