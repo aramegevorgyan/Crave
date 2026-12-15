@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+.local/
+cdk.out/
+build/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+
+apps/web/next-env.d.ts

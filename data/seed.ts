@@ -1,0 +1,260 @@
+import { type Catalog, type Restaurant, allergens } from '../packages/model'
+const names = [
+  'Apricot & Thyme',
+  'Lavash Lane',
+  'Basil Window',
+  'Maple Yard',
+  'Pepper Terrace',
+  'Miso Corner',
+  'Pomegranate Table',
+  'Copper Fig',
+  'Mint Courtyard',
+  'Orchard 17',
+  'Little Juniper',
+  'Sunday Skillet',
+  'Bamboo Spoon',
+  'Saffron Steps',
+  'Meadow Kitchen',
+  'Olive Sketch',
+  'Amber Hearth',
+  'Walnut Room',
+  'Garden No. 8',
+  'Steam & Stone',
+]
+const streets = [
+  'Amiryan',
+  'Abovyan',
+  'Tumanyan',
+  'Teryan',
+  'Aram',
+  'Pushkin',
+  'Saryan',
+  'Mashtots',
+  'Nalbandyan',
+  'Hanrapetutyan',
+]
+const style = [
+  'Mediterranean',
+  'Armenian',
+  'Italian',
+  'American',
+  'Georgian',
+  'Asian',
+  'Fusion',
+  'Café',
+]
+const sets = [
+  [0, 1, 5, 7, 8, 9, 12, 15],
+  [1, 4, 5, 7, 8, 9, 10, 14],
+  [0, 2, 3, 7, 8, 9, 14, 15],
+  [0, 2, 6, 7, 8, 13, 14, 15],
+  [0, 4, 5, 7, 8, 9, 10, 13],
+  [0, 5, 7, 8, 9, 11, 12, 14],
+  [0, 1, 3, 4, 6, 9, 11, 12],
+  [1, 3, 5, 8, 12, 13, 14, 15],
+]
+const recipes: [string, number, number, string, string, string, string][] = [
+  [
+    'Chicken & avocado bowl',
+    2900,
+    10,
+    'chicken,avocado,quinoa,tomato,feta',
+    'Fresh,Healthy,Filling',
+    'Milk',
+    '',
+  ],
+  [
+    'Falafel wrap',
+    1550,
+    6,
+    'chickpeas,lavash,tahini,lettuce',
+    'Fresh,Filling,Familiar',
+    'Gluten,Sesame',
+    'vegan',
+  ],
+  [
+    'Pepperoni pizza',
+    3200,
+    15,
+    'wheat flour,mozzarella,pepperoni,tomato',
+    'Comfort food,Filling,Warm,Familiar',
+    'Gluten,Milk',
+    '',
+  ],
+  [
+    'Tomato basil spaghetti',
+    2100,
+    12,
+    'wheat pasta,tomato,basil,olive oil',
+    'Comfort food,Warm,Familiar',
+    'Gluten',
+    'vegan',
+  ],
+  [
+    'Lamb shish kebab',
+    3750,
+    18,
+    'lamb,lavash,onion,hot pepper',
+    'Spicy,Filling,Warm',
+    'Gluten',
+    '',
+  ],
+  [
+    'Red lentil soup',
+    1300,
+    5,
+    'red lentils,carrot,lemon,cumin',
+    'Light,Warm,Healthy,Comfort food',
+    '',
+    'vegan',
+  ],
+  [
+    'Smash cheeseburger',
+    2600,
+    11,
+    'beef,brioche,cheddar,pickles',
+    'Filling,Familiar,Comfort food',
+    'Milk,Gluten,Eggs',
+    '',
+  ],
+  [
+    'Crispy herb potatoes',
+    1100,
+    9,
+    'potatoes,dill,garlic,olive oil',
+    'Warm,Familiar,Comfort food',
+    '',
+    'vegan',
+  ],
+  ['Garden salad', 1450, 4, 'cucumber,tomato,greens,lemon', 'Light,Healthy,Fresh', '', 'vegan'],
+  [
+    'Roasted vegetable rice',
+    1850,
+    8,
+    'rice,zucchini,carrot,red pepper',
+    'Warm,Filling,Healthy',
+    '',
+    'vegan',
+  ],
+  [
+    'Beef khinkali',
+    2400,
+    16,
+    'beef,wheat flour,onion,pepper',
+    'Warm,Filling,Comfort food',
+    'Gluten',
+    '',
+  ],
+  [
+    'Salmon maki',
+    3800,
+    12,
+    'salmon,nori,rice,cucumber,soy sauce',
+    'Light,Fresh',
+    'Fish,Soy,Gluten',
+    '',
+  ],
+  [
+    'Chili wok noodles',
+    2350,
+    10,
+    'wheat noodles,chili,pepper,soy sauce',
+    'Spicy,Warm,Filling',
+    'Soy,Gluten',
+    'vegan',
+  ],
+  [
+    'Berry pancakes',
+    1850,
+    12,
+    'berries,wheat flour,egg,milk',
+    'Sweet,Comfort food,Familiar',
+    'Milk,Eggs,Gluten',
+    'veg',
+  ],
+  [
+    'Walnut brownie',
+    1200,
+    3,
+    'walnuts,cocoa,wheat flour,egg,butter',
+    'Sweet,Comfort food',
+    'Milk,Gluten,Eggs,Tree nuts',
+    'veg',
+  ],
+  [
+    'Avocado toast',
+    2000,
+    6,
+    'avocado,sourdough,radish,lemon',
+    'Light,Healthy,Fresh',
+    'Gluten',
+    'vegan',
+  ],
+]
+export function seed(): Catalog {
+  const updated = '2026-12-15',
+    restaurants: Restaurant[] = names.map((name, i) => ({
+      id: 'r' + i,
+      name,
+      address: 5 + i * 2 + ' ' + streets[i % 10] + ' St, Yerevan',
+      coords: [
+        40.1778 + Math.sin(i * 5) * (0.003 + i * 0.0012),
+        44.512 + Math.cos(i * 7) * (0.003 + i * 0.0015),
+      ],
+      cuisine: style[i % 8],
+      open: i % 5 === 0 ? 0 : 8 + (i % 4),
+      close: i % 5 === 0 ? 24 : 21 + (i % 3),
+      method: i % 7 === 6 ? 'Dine in' : i % 7 === 5 ? 'Takeaway' : 'Either',
+      capacity: i % 7 === 5 ? 0 : 6 + (i % 6) * 2,
+      active: true,
+      mode: 'Demo',
+      description: [
+        'A bright neighborhood kitchen with a small courtyard.',
+        'A relaxed spot for quick lunches and shared plates.',
+        'A quiet dining room with an open kitchen.',
+      ][i % 3],
+      contact: 'hello' + i + '@crave.example',
+      updated,
+    }))
+  return {
+    restaurants,
+    meals: restaurants.flatMap((r, i) =>
+      sets[i % 8].map((photo, j) => {
+        const [base, price, prep, ing, tags, a, d] = recipes[photo],
+          allergy = a ? a.split(',') : [],
+          extra = (
+            photo === 13 || photo === 14
+              ? ['vanilla', 'orange zest', 'cinnamon', 'cherry', 'raspberry']
+              : ['basil', 'sumac', 'parsley', 'lemon zest', 'paprika']
+          )[Math.floor(i / 4)]
+        return {
+          id: r.id + 'm' + j,
+          rid: r.id,
+          name: base + (i >= 4 ? ' with ' + extra : ''),
+          price: price + ((i * 7 + j * 2) % 9) * 100 - 200,
+          prep: prep + (i % 4),
+          ingredients: [...ing.split(','), extra],
+          tags: tags.split(','),
+          allergens: allergy.filter((a) => allergens.includes(a)),
+          verified: (i + j) % 11 !== 8,
+          diet: [
+            ...(d ? ['Vegetarian'] : []),
+            ...(d === 'vegan' ? ['Vegan'] : []),
+            ...(!allergy.includes('Gluten') ? ['Gluten-free'] : []),
+            ...(!allergy.includes('Milk') ? ['Dairy-free'] : []),
+          ],
+          photo,
+          available: (i + j) % 13 !== 9,
+          description:
+            base +
+            ' with ' +
+            ing.split(',').slice(0, 3).join(', ') +
+            ' and a touch of ' +
+            extra +
+            '.',
+          updated,
+        }
+      })
+    ),
+  }
+}

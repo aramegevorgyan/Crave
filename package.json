@@ -1,0 +1,57 @@
+{
+  "name": "crave-platform",
+  "version": "1.0.0",
+  "description": "Crave • Yerevan food decision assistant",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "api": "node --import tsx backend/local.ts",
+    "web": "next dev apps/web --webpack -H 127.0.0.1",
+    "build": "next build apps/web --webpack",
+    "seed": "node --import tsx scripts/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/*.test.ts",
+    "e2e": "playwright test",
+    "synth": "bash scripts/bundle.sh",
+    "deploy": "bash scripts/deploy.sh",
+    "format": "prettier --write \"apps/web/app/**/*.{tsx,ts,css}\" \"{backend,scripts,tests,data,packages,infrastructure}/*.ts\"",
+    "lint": "eslint apps/web/app packages backend infrastructure tests"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "^3.1190.0",
+    "@aws-sdk/client-dynamodb": "^3.1190.0",
+    "@aws-sdk/lib-dynamodb": "^3.1190.0",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/noto-sans-armenian": "^5.3.1",
+    "amazon-cognito-identity-js": "^10.0.2",
+    "aws-cdk-lib": "^2.279.0",
+    "aws-jwt-verify": "^5.2.1",
+    "constructs": "^10.8.1",
+    "lucide-react": "^1.92.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "aws-cdk": "^2.1150.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}

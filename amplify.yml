@@ -1,0 +1,17 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+        - test -n "$NEXT_PUBLIC_API" && test -n "$NEXT_PUBLIC_USER_POOL" && test -n "$NEXT_PUBLIC_CLIENT_ID"
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: apps/web/out
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - apps/web/.next/cache/**/*
