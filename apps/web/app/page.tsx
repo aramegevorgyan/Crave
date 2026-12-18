@@ -17,6 +17,8 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react'
+import { Game, type GameState } from './game'
+import { settings } from '../../../packages/tournament'
 import { Home, Header } from './home'
 import { call, local, signOut, photo, toggle, type Profile, type Result } from './client'
 import {
@@ -82,6 +84,8 @@ function MapView({ r }: { r: Restaurant }) {
   )
 }
 export default function App() {
+  const [game, setGame] = useState<GameState>({ settings: settings(), history: [] })
+  const [loaded, setLoaded] = useState(false)
   const [comparison, comparisonSet] = useState<Match[]>([])
   const [screen, view] = useState('Home'),
     stack = useRef<string[]>([]),
@@ -190,6 +194,7 @@ export default function App() {
   }
   const sync = async () => {
     data(await call('/catalog'))
+    setLoaded(true)
   }
   function setUser(p: Profile) {
     user(p)
@@ -281,7 +286,24 @@ export default function App() {
     go('Results')
     emit('displayed')
   }
+  function play(c?: Context) {
+    run(async () => {
+      let prefs = defaults
+      if (!loaded) {
+        if (sessionStorage.signed) {
+          const me = await call<Profile>('/me')
+          setUser(me)
+          prefs = me.personalize ? me.preferences : {}
+        }
+        await sync()
+      }
+      if (!study) begin('guided')
+      setGame({ settings: settings(c ?? prefs), history: [] })
+      go('Game')
+    }, 'Loading meals…')
+  }
   function start(kind: string, extra: Context = {}) {
+    if (kind === 'game') return play()
     if (!study) begin(kind)
     const c = { ...defaults, ...extra }
     delete c.coords
@@ -390,6 +412,7 @@ export default function App() {
     'Restaurant',
     'Details',
     'Chosen',
+    'Game',
   ].includes(screen)
   const found =
     screen === 'Explore'
@@ -549,7 +572,7 @@ export default function App() {
             </div>
           </div>
         )}
-        {!['Home', 'Guide', 'Explore', 'Reservations', 'Profile', 'SUS', 'Survey'].includes(
+        {!['Home', 'Game', 'Guide', 'Explore', 'Reservations', 'Profile', 'SUS', 'Survey'].includes(
           screen
         ) && <Back onClick={back} />}
         {screen === 'Home' && (
@@ -567,6 +590,27 @@ export default function App() {
               </section>
             )}
           </>
+        )}
+        {screen === 'Game' && (
+          <Game
+            game={game}
+            update={(next) => {
+              setGame(next)
+              if (next.history.length === 1 && next.history !== game.history) {
+                context(next.settings.context)
+                guests(next.settings.context.party || 1)
+              }
+            }}
+            catalog={catalog}
+            coords={coords}
+            place={place}
+            cancel={back}
+            choose={select}
+            details={details}
+            reserve={(item) => (bookable(item.restaurant) ? reserve(item.restaurant) : null)}
+            save={favorite}
+            favorites={profile?.favorites ?? []}
+          />
         )}
         {screen === 'Guide' && (
           <form
@@ -588,6 +632,11 @@ export default function App() {
             <h1>
               {['What are you craving?', 'What works for you?', 'Any preferences?'][step - 1]}
             </h1>
+            {step === 2 && !ctx.cravings?.length && !study && (
+              <button type="button" className="outline" onClick={() => play(ctx)}>
+                Play binary choice
+              </button>
+            )}
             <Summary c={ctx} />
             <div className="panel">
               <Constraints
@@ -638,6 +687,11 @@ export default function App() {
                 Adjust preferences
               </button>
             </div>
+            {!study && (
+              <button className="text" onClick={() => play(result.context)}>
+                Play binary choice
+              </button>
+            )}
             <Summary c={result.context} />
             {!sessionMatches.length ? (
               <div className="panel">

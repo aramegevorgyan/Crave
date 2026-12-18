@@ -1,5 +1,6 @@
 import {
   Sparkles,
+  ArrowRight,
   Dices,
   UsersRound,
   ChevronDown,
@@ -204,6 +205,13 @@ export function Home({
               {t.cta[1]}
             </button>
           </div>
+          <button className="play-duel" onClick={() => start('game')}>
+            <span aria-hidden="true">
+              <img src="/images/5.webp" alt="" />
+              <img src="/images/1.webp" alt="" />
+            </span>
+            {lang === 'hy' ? 'Խաղալ ընտրության խաղը' : 'Play binary choice'} <ArrowRight />
+          </button>
         </div>
       </section>
       <section className="picks">
