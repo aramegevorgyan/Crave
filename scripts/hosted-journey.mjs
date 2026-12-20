@@ -36,6 +36,7 @@ try {
   await click(page, 'Mark as chosen')
   await expect(page.getByRole('heading', { name: 'Meal chosen!' })).toBeVisible()
   console.log('Hosted guided choice and replacement passed')
+  await click(page, 'Close')
   await click(page, 'Home')
   await click(page, 'Start a group')
   await click(page, 'Create group')

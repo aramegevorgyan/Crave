@@ -19,6 +19,9 @@ test('direct offer actions and ranked results preserve context', async ({ page: 
   await expect(p.getByRole('dialog')).toContainText('Ingredients')
   await p.keyboard.press('Escape')
   await expect(top.getByRole('checkbox')).toBeChecked()
+  await click('Play binary choice')
+  await click('Cancel')
+  await expect(top.getByRole('checkbox')).toBeChecked()
   await click('Adjust preferences')
   await expect(p.getByRole('button', { name: 'Lunch', exact: true })).toHaveAttribute(
     'aria-pressed',

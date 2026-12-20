@@ -299,7 +299,6 @@ export default function App() {
         await sync()
       }
       if (!study) begin('game')
-      results(undefined)
       setGame({ settings: settings(c ?? prefs), history: [] })
       go('Game')
     }, 'Loading meals…')
@@ -464,7 +463,12 @@ export default function App() {
     )
   }
   function booking(item: Match) {
-    const count = (screen === 'Explore' ? filters.party : ctx.party) || 1
+    const count =
+      (screen === 'Explore'
+        ? filters.party
+        : screen === 'Game'
+          ? game.settings.context.party
+          : ctx.party) || 1
     return bookable(item.restaurant) && item.restaurant.capacity >= count ? (
       <button
         className="outline"
@@ -670,7 +674,6 @@ export default function App() {
             update={(next) => {
               setGame(next)
               if (next.history.length === 1 && next.history !== game.history) {
-                context(next.settings.context)
                 guests(next.settings.context.party || 1)
               }
             }}
