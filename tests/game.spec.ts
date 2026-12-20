@@ -30,8 +30,8 @@ test('quick game, undo across rounds, explicit vendor and meal details', async (
     await vendor.selectOption({ index: 1 })
   }
   await click('View meal details')
-  await click('Back')
-  await click('Choose this option')
+  await click('Close')
+  await click('Mark as chosen')
   await expect(p.getByRole('heading', { name: 'Meal chosen!' })).toBeVisible()
 })
 test('reject and restore a pair, check phone width and accessibility, play every round', async ({

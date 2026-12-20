@@ -31,7 +31,7 @@ try {
   await page.getByRole('button', { name: 'Choose for me', exact: true }).click()
   await page.getByRole('heading', { name: 'Your quick pick' }).waitFor({ timeout: 12000 })
   console.log((await page.locator('main').innerText()).slice(0, 300))
-  await page.getByRole('button', { name: 'Choose this option' }).click()
+  await page.getByRole('button', { name: 'Mark as chosen' }).click()
   await page.getByRole('heading', { name: 'Meal chosen!' }).waitFor({ timeout: 12000 })
   await page.getByRole('button', { name: 'Reserve a table' }).click()
   if (!process.argv[2]) process.exitCode = 0

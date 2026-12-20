@@ -1,4 +1,5 @@
 import {
+  recipeTypes,
   amd,
   places,
   input,
@@ -38,6 +39,8 @@ export function rank(data: Catalog, raw: Context, now = Date.now(), w = weights)
         !r ||
         !isOpen(r, now) ||
         !m.available ||
+        (c.mealTypes?.length &&
+          !c.mealTypes.some((t) => (m.mealTypes ?? recipeTypes(m.photo)).includes(t))) ||
         !m.price ||
         !m.prep ||
         !r.coords ||

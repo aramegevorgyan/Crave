@@ -12,6 +12,7 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import {
+  mealTypes,
   cravings,
   diets,
   cuisines,
@@ -152,6 +153,7 @@ export function Location({
 }
 export function Summary({ c }: { c: Context }) {
   const values = [
+    ...(c.mealTypes || []),
     ...(c.cravings || []),
     c.time && c.time + ' min',
     c.budget && amd(c.budget),
@@ -164,6 +166,42 @@ export function Summary({ c }: { c: Context }) {
     c.party && c.party + ' guests',
   ].filter(Boolean)
   return values.length ? <p className="summary">{values.join(' · ')}</p> : null
+}
+export function MealTypes({ value, change }: { value: Context; change: (next: Context) => void }) {
+  const active = value.mealTypes ?? []
+  return (
+    <fieldset className="occasions">
+      <legend>What are you looking for?</legend>
+      <div className="row">
+        {mealTypes.map((t, i) => (
+          <button
+            key={t}
+            type="button"
+            className="chip"
+            aria-pressed={active.includes(t)}
+            onClick={() =>
+              change({
+                ...value,
+                mealTypes: active.includes(t) ? active.filter((v) => v !== t) : [...active, t],
+              })
+            }
+          >
+            <img alt="" width="29" height="29" src={photo([15, 1, 4, 7, 14][i])} />
+            {t}
+            {active.includes(t) && <Check size={16} />}
+          </button>
+        ))}
+        <button
+          type="button"
+          className="chip"
+          aria-pressed={!active.length}
+          onClick={() => change({ ...value, mealTypes: [] })}
+        >
+          Anything
+        </button>
+      </div>
+    </fieldset>
+  )
 }
 export function Constraints({
   value: c,
@@ -182,9 +220,10 @@ export function Constraints({
   const set = (v: Context) => change({ ...c, ...v })
   return (
     <>
+      {(!step || step === 1) && <MealTypes value={c} change={change} />}
       {(!step || step === 1) && (
         <Chips
-          title="Pick as many as you like"
+          title="Cravings · pick any that appeal"
           items={cravings}
           value={c.cravings}
           change={(cravings) => set({ cravings })}
@@ -298,8 +337,7 @@ export function Constraints({
 }
 export function MealCard({
   m,
-  choose,
-  details,
+  actions,
   restaurant,
   fav,
   save,
@@ -307,8 +345,7 @@ export function MealCard({
   badge,
 }: {
   m: Match
-  choose: () => void
-  details: () => void
+  actions: ReactNode
   restaurant: () => void
   fav: boolean
   save: () => void
@@ -316,7 +353,7 @@ export function MealCard({
   badge?: string
 }) {
   return (
-    <article className="meal">
+    <article className={badge ? 'meal ranked' : 'meal'}>
       <div className="photo">
         <img src={photo(m.meal.photo)} alt={m.meal.name} width="304" height="304" />
         <button className="heart" aria-label="Favorite meal" aria-pressed={fav} onClick={save}>
@@ -333,7 +370,8 @@ export function MealCard({
         <b>{amd(m.meal.price)}</b>
         <div className="row small">
           <MapPin />
-          {m.km.toFixed(1)} km <Clock />~{m.minutes} min
+          {m.km.toFixed(1)} km <Clock />~{m.minutes} min · {m.minutes - m.meal.prep} walk +{' '}
+          {m.meal.prep} prep
         </div>
         <div className="row">
           {m.meal.diet.map((t) => (
@@ -344,14 +382,7 @@ export function MealCard({
         </div>
         <p>{m.reason}</p>
         <div className="grow" />
-        <div className="row">
-          <button className="primary" onClick={choose}>
-            Choose this option
-          </button>
-          <button className="text" onClick={details}>
-            View details
-          </button>
-        </div>
+        {actions}
         {children}
       </div>
     </article>

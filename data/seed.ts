@@ -1,4 +1,4 @@
-import { type Catalog, type Restaurant, allergens } from '../packages/model'
+import { recipeTypes, type Catalog, type Restaurant, allergens } from '../packages/model'
 const names = [
   'Apricot & Thyme',
   'Lavash Lane',
@@ -244,6 +244,7 @@ export function seed(): Catalog {
             ...(!allergy.includes('Milk') ? ['Dairy-free'] : []),
           ],
           photo,
+          mealTypes: recipeTypes(photo),
           available: (i + j) % 13 !== 9,
           description:
             base +
