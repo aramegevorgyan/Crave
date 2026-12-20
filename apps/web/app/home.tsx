@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { MealTypes } from './controls'
 import {
   Sparkles,
   ArrowRight,
@@ -146,6 +148,7 @@ export function Home({
   help: () => void
 }) {
   const t = copy[lang]
+  const [quick, setQuick] = useState<Context>({})
   return (
     <>
       <section className="hero" lang={lang}>
@@ -195,23 +198,56 @@ export function Home({
             </span>
           </h1>
           <p>{t.intro}</p>
-          <div className="row">
-            <button className="primary" onClick={() => start('guided')}>
-              <Sparkles />
-              {t.cta[0]}
-            </button>
-            <button className="outline" onClick={() => start('quick')}>
-              <Dices />
-              {t.cta[1]}
-            </button>
+          <div className="paths">
+            {[
+              {
+                id: 'guided',
+                title: t.cta[0],
+                desc:
+                  lang === 'hy'
+                    ? 'Ստացեք մինչև երեք առաջարկ'
+                    : 'Answer a few questions for up to three matches.',
+                icon: Sparkles,
+              },
+              {
+                id: 'quick',
+                title: t.cta[1],
+                desc:
+                  lang === 'hy' ? 'Մեկ առաջարկ՝ անմիջապես' : 'Get one suitable meal right away.',
+                icon: Dices,
+              },
+              {
+                id: 'game',
+                title: lang === 'hy' ? 'Խաղալ ընտրության խաղը' : 'Play binary choice',
+                desc:
+                  lang === 'hy'
+                    ? 'Ընտրեք երկու ուտեստներից մեկը'
+                    : 'Pick between two dishes until one wins.',
+                icon: Utensils,
+              },
+            ].map(({ id, title, desc, icon: Icon }) => (
+              <button
+                key={id}
+                className={'path ' + id}
+                aria-label={title}
+                onClick={() => start(id, id === 'quick' ? quick : undefined)}
+              >
+                <Icon />
+                <span>
+                  <strong>{title}</strong>
+                  <small>{desc}</small>
+                </span>
+                <ArrowRight />
+              </button>
+            ))}
           </div>
-          <button className="play-duel" onClick={() => start('game')}>
-            <span aria-hidden="true">
-              <img src="/images/5.webp" alt="" />
-              <img src="/images/1.webp" alt="" />
-            </span>
-            {lang === 'hy' ? 'Խաղալ ընտրության խաղը' : 'Play binary choice'} <ArrowRight />
-          </button>
+          <details className="quick-filter">
+            <summary>
+              {lang === 'hy' ? 'Ընտրել սննդի տեսակը' : 'Choose for me · optional meal type'}
+              {quick.mealTypes?.length ? ' · ' + quick.mealTypes.join(', ') : ''}
+            </summary>
+            <MealTypes value={quick} change={setQuick} />
+          </details>
         </div>
       </section>
       <section className="picks">

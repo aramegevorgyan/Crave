@@ -16,3 +16,9 @@ Tasks cover a 30-minute lunch under 3,000 AMD, uncertain cravings, vegetarian fo
 Proposed targets are a decision within 60 seconds, 90% task success, 30% lower decision time than browsing, satisfaction at least 4/5 and SUS at least 80. No participant outcomes are asserted. Check duplicate errors and accessibility separately.
 
 References include John Brooke (1996), “SUS: A ‘quick and dirty’ usability scale”, in Usability Evaluation in Industry, and [MeasuringU’s scoring overview](https://measuringu.com/sus/).
+
+## Direct actions on meal cards
+
+For a decision task, ask the participant to press **Mark as chosen** when they have decided. The action saves the choice and presents feedback without leaving the list. It remains the explicit selection endpoint. Opening directions, details or comparison, saving a favorite and starting a booking do not complete a meal-selection task. Report direct actions separately. In particular, opening directions without marking a meal can reflect an unrecorded decision.
+
+In consented demo sessions the tournament uses mode `game`. The A/B study still assigns Explore or guided search. Keep test runs separate by build date and do not pool data across interface versions without checking the protocol.

@@ -163,7 +163,7 @@ export function service(db: Store, base = seed()) {
           rating: z.array(z.int().min(1).max(5)).max(10).optional(),
           order: z.enum(['AB', 'BA']).optional(),
           study: z.uuid().optional(),
-          mode: z.enum(['browse', 'quick', 'guided', 'shortcut', 'group']).optional(),
+          mode: z.enum(['browse', 'quick', 'guided', 'shortcut', 'group', 'game']).optional(),
           task: z.int().min(1).max(10).optional(),
         })
         .strict()

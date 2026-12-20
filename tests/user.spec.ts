@@ -49,7 +49,7 @@ test('guided guest, undecided, strict budget, vegetarian, reject, compare, detai
   await click(p, 'Back')
   await click(p, 'View details')
   await expect(p.getByText(/Ingredients ·/)).toBeVisible()
-  await click(p, 'Choose this option')
+  await p.getByRole('dialog').getByRole('button', { name: 'Mark as chosen' }).click()
   await title(p, 'Meal chosen!')
   await click(p, 'Good — I would choose it again')
   await click(p, 'Send feedback')
@@ -139,7 +139,11 @@ test('keyboard-only decision and axe on four critical states', async ({ page: p 
   async function press(name: string) {
     for (let i = 0; i < 60; i++) {
       await p.keyboard.press('Tab')
-      const txt = await p.evaluate(() => document.activeElement?.textContent?.trim())
+      const txt = await p.evaluate(
+        () =>
+          document.activeElement?.getAttribute('aria-label') ||
+          document.activeElement?.textContent?.trim()
+      )
       if (txt === name) {
         await p.keyboard.press('Enter')
         return
@@ -156,7 +160,7 @@ test('keyboard-only decision and axe on four critical states', async ({ page: p 
   await press('Find my meals')
   await title(p, 'Your meal matches')
   await axe(p)
-  await press('Choose this option')
+  await press('Mark as chosen')
   await title(p, 'Meal chosen!')
   await axe(p)
 })

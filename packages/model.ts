@@ -13,6 +13,31 @@ export const places: Record<string, [number, number]> = {
   Erebuni: [40.156, 44.52],
   Davtashen: [40.22, 44.48],
 }
+// A recipe may suit several occasions. Dessert is a course, not a time of day.
+export const mealTypes = ['Breakfast', 'Lunch', 'Dinner', 'Snack', 'Dessert'] as const
+export type MealType = (typeof mealTypes)[number]
+const mains: MealType[] = ['Lunch', 'Dinner']
+const recipes: Record<number, MealType[]> = {
+  0: ['Breakfast', ...mains], // bowl
+  1: [...mains, 'Snack'], // wrap
+  2: mains,
+  3: mains,
+  4: mains,
+  5: mains,
+  6: mains,
+  7: [...mains, 'Snack'], // sides
+  8: [...mains, 'Snack'], // salad
+  9: mains,
+  10: mains,
+  11: mains,
+  12: mains,
+  13: ['Breakfast', 'Dessert', 'Snack'], // pancakes
+  14: ['Dessert', 'Snack'], // brownie
+  15: ['Breakfast', 'Lunch', 'Snack'], // toast
+}
+// Existing stored demo offers use the recipe photo index. Explicit tags take precedence.
+export const recipeTypes = (photo: number) => recipes[photo] ?? []
+const types = z.array(z.enum(mealTypes)).max(mealTypes.length).optional()
 export const cravings = [
   'Light',
   'Filling',
@@ -51,6 +76,7 @@ export const words = z.array(z.string().trim().min(1).max(60)).max(25)
 const opt = (max: number) => z.number().positive().max(max).optional()
 export const input = z
   .object({
+    mealTypes: types,
     cravings: words.optional(),
     budget: opt(1e6).refine((v) => !v || Number.isInteger(v)),
     time: opt(500),
@@ -75,6 +101,7 @@ export const mealSchema = z.object({
   id: z.string().max(50),
   rid: z.string().max(30),
   name: z.string().trim().min(2).max(65),
+  mealTypes: types,
   ingredients: words.min(1),
   tags: words,
   diet: z.array(z.enum(diets)),

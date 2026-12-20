@@ -33,7 +33,7 @@ try {
   await click(page, 'I want something different')
   await click(page, 'Replace meal')
   await expect(page.locator('dialog')).toHaveCount(0)
-  await click(page, 'Choose this option')
+  await click(page, 'Mark as chosen')
   await expect(page.getByRole('heading', { name: 'Meal chosen!' })).toBeVisible()
   console.log('Hosted guided choice and replacement passed')
   await click(page, 'Home')

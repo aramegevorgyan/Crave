@@ -10,3 +10,9 @@ The shared TypeScript module in packages/engine.ts is deterministic for a fixed 
 6. Rejections exclude IDs and optionally tighten a limit, avoid an ingredient, switch a craving or exclude a cuisine. This affects only the decision. Show more skips shown items. A new decision starts its own exclusions.
 
 Groups intersect all eligible meal IDs, then average the minimum and mean member score with equal weights. Later votes never expand that set. A preference change clears the votes. Conflicts require voluntary edits. Rank weights and diversity penalties are design assumptions to test. No generative AI or Bedrock calls are used.
+
+## Meal types
+
+Selected meal types are alternatives. A dish needs at least one selected type and must still satisfy every hard constraint. Anything removes this filter. Shared decisions intersect the resulting eligible sets. Seed recipes include occasion and course labels. Older demo records fall back to the fixed recipe index if explicit labels are missing. Drinks are omitted because the current catalog has no drinks.
+
+Only the first three guided suggestions carry ranks, using the server shortlist order after diversification. The first item is the best match. No percentage confidence is inferred from scores.

@@ -1142,3 +1142,252 @@ summary {
     scroll-behavior: auto !important;
   }
 }
+
+/* Decision routes */
+.hero .heroCopy {
+  padding: 2rem 0 1.6rem 4%;
+  width: 53%;
+}
+.hero .heroCopy h1 {
+  font-size: clamp(2.55rem, 4.3vw, 3.8rem);
+}
+.hero .heroCopy p {
+  margin: 1.1rem 0;
+  max-width: 30rem;
+}
+.paths {
+  display: grid;
+  gap: 10px;
+  max-width: 31rem;
+}
+.hero .paths .path {
+  display: grid;
+  grid-template-columns: 26px 1fr 22px;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  min-height: 78px;
+  text-align: left;
+  padding: 13px 18px;
+  color: var(--dark);
+  background: white;
+  border: 1px solid #88aa98;
+}
+.paths strong,
+.paths small {
+  display: block;
+}
+.paths strong {
+  font-size: 1.12rem;
+}
+.paths small {
+  color: inherit;
+  font-size: 0.89rem;
+  font-weight: 450;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.hero .paths .guided {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.hero .paths .game {
+  background: #ffebc7;
+  border-color: #dfac60;
+  color: #513715;
+}
+.hero .paths .path:hover {
+  box-shadow: 0 0 0 2px var(--green);
+}
+.quick-filter {
+  margin-top: 0.75rem;
+  max-width: 31rem;
+}
+.quick-filter summary {
+  padding: 0.65rem 0;
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 0.925rem;
+}
+.occasions {
+  min-width: 0;
+  margin: 0 0 1rem;
+}
+.occasions .row {
+  gap: 8px;
+}
+.occasions .chip {
+  padding: 0.45rem 0.8rem;
+  min-height: 48px;
+}
+.occasions img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.meal .photo img {
+  aspect-ratio: 2.2;
+}
+.meal .content {
+  gap: 0.5rem;
+}
+.meal .content p {
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+.meal .badge {
+  left: 12px;
+  right: auto;
+  top: 12px;
+  width: auto;
+  border-radius: 24px;
+  padding: 6px 14px;
+  font-weight: 750;
+}
+.grid.shortlist {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.shortlist > .ranked:first-child {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  border: 2px solid var(--green);
+}
+.shortlist > .ranked:first-child .badge {
+  background: #ffdf9f;
+  color: #402905;
+}
+.shortlist > .ranked:first-child h2 {
+  font-size: 1.6rem;
+}
+.meal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0.35rem;
+}
+.meal-actions > .row {
+  flex-basis: 100%;
+  gap: 6px;
+}
+.meal-actions > .outline,
+.meal-actions > .primary {
+  flex: 1 1 158px;
+  min-height: 50px;
+  padding: 0.7rem 0.5rem;
+  white-space: nowrap;
+  font-size: 0.94rem;
+}
+.route {
+  text-decoration: none;
+}
+.meal-actions .text,
+.meal .tools .text,
+.meal .tools label {
+  min-height: 44px;
+}
+dialog .meal-actions {
+  margin-top: 1rem;
+}
+@media (max-width: 900px) {
+  .grid.shortlist {
+    grid-template-columns: 1fr;
+  }
+  .shortlist > .ranked:first-child {
+    display: flex;
+  }
+  .meal .photo img {
+    max-height: 230px;
+  }
+}
+@media (max-width: 760px) {
+  .hero .heroCopy {
+    width: 100%;
+    padding: 1rem;
+    text-align: left;
+  }
+  .hero .dish {
+    position: absolute;
+    right: -12px;
+    top: 4px;
+    width: 32%;
+    height: 118px;
+    margin: 0;
+  }
+  .hero .dish img {
+    width: 94%;
+  }
+  .hero .heroCopy h1 {
+    font-size: clamp(1.75rem, 6.8vw, 2.7rem);
+    max-width: 72%;
+  }
+  .hero .heroCopy p {
+    margin: 1rem 0;
+  }
+  .hero .paths .path {
+    min-height: 76px;
+    gap: 9px;
+    padding: 12px;
+    grid-template-columns: 23px 1fr 18px;
+  }
+  .hero .paths .path strong {
+    font-size: 1rem;
+  }
+  .hero .quick-filter .row {
+    justify-content: start;
+    gap: 6px;
+  }
+  .hero .quick-filter .chip {
+    width: auto;
+    font-size: 0.88rem;
+    padding: 6px;
+  }
+  .hero .blob,
+  .hero .heartArt,
+  .hero .rays {
+    display: none;
+  }
+  .hero .paths,
+  .hero .quick-filter {
+    max-width: none;
+  }
+  .meal .content {
+    padding: 1rem;
+  }
+  .meal .photo img {
+    max-height: 175px;
+  }
+}
+.hero .paths .path {
+  max-width: none;
+}
+.hero .quick-filter .row {
+  flex-wrap: wrap;
+}
+.hero .quick-filter .chip {
+  flex: 0 1 auto;
+  max-width: 100%;
+  padding: 0.5rem 0.7rem;
+}
+@media (max-width: 760px) {
+  .hero .heroCopy h1 {
+    min-height: 84px;
+  }
+  .hero .dish {
+    height: 94px;
+    right: 2px;
+  }
+  .hero .heroCopy p {
+    margin-top: 0.5rem;
+  }
+  .hero .heroCopy {
+    padding-bottom: 0;
+  }
+  .hero .paths {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero .paths small {
+    font-size: 0.875rem;
+  }
+}

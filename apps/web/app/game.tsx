@@ -19,7 +19,7 @@ import {
   type Round,
   type Dish,
 } from '../../../packages/tournament'
-import { Chips, Constraints, Summary } from './controls'
+import { Chips, Constraints, Summary, MealTypes } from './controls'
 import { photo } from './client'
 import './game.css'
 
@@ -34,6 +34,7 @@ type Props = {
   choose: (item: Match) => void
   details: (item: Match) => void
   reserve: (item: Match) => ReactNode
+  directions: (item: Match) => ReactNode
   save: (id: string) => void
   favorites: string[]
 }
@@ -85,6 +86,7 @@ export function Game({
   choose,
   details,
   reserve,
+  directions,
   save,
   favorites,
 }: Props) {
@@ -248,6 +250,10 @@ export function Game({
       ) : !current ? (
         <>
           <p>Pick your favorite of two dishes. Each winner moves on until one meal remains.</p>
+          <MealTypes
+            value={settings.context}
+            change={(context) => update({ settings: { ...settings, context }, history: [] })}
+          />
           <div className="duel-banner">
             <div>
               <strong>How many dishes?</strong>
@@ -365,11 +371,18 @@ export function Game({
                         {r.address} · {km.toFixed(1)} km · Open ·{' '}
                         {r.method === 'Either' ? 'Dine in or takeaway' : r.method}
                       </p>
+                      <p>
+                        {meal.diet.join(' · ')} · Allergens:{' '}
+                        {meal.verified ? meal.allergens.join(', ') || 'None listed' : 'Unknown'}
+                      </p>
                       <div className="row">
-                        <button className="primary" onClick={() => choose(item)}>
-                          Choose this option
-                        </button>
+                        {directions(item)}
                         {reserve(item)}
+                      </div>
+                      <div className="row">
+                        <button className="text" onClick={() => choose(item)}>
+                          Mark as chosen
+                        </button>
                       </div>
                       <div className="row">
                         <button className="text" onClick={() => details(item)}>

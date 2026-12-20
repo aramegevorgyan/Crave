@@ -27,6 +27,7 @@ import {
   Summary,
   Dialog,
   MealCard,
+  MealTypes,
   Feedback,
   Location,
   type Action,
@@ -297,7 +298,8 @@ export default function App() {
         }
         await sync()
       }
-      if (!study) begin('guided')
+      if (!study) begin('game')
+      results(undefined)
       setGame({ settings: settings(c ?? prefs), history: [] })
       go('Game')
     }, 'Loading meals…')
@@ -359,7 +361,7 @@ export default function App() {
   }
   function select(item: Match) {
     run(async () => {
-      if (result?.id && sessionMatches.some((v) => v.meal.id === item.meal.id))
+      if (result?.id && screen !== 'Game' && sessionMatches.some((v) => v.meal.id === item.meal.id))
         await call('/recommendations/' + result.id + '/select', { meal: item.meal.id })
       else if (profile) await call('/me/history', { meal: item.meal.id })
       if (profile) setUser(await call('/me'))
@@ -370,8 +372,24 @@ export default function App() {
       meal(item)
       venue(item.restaurant)
       guests(ctx.party || 1)
-      go('Chosen')
+      popup('saved')
     }, 'Saving decision…')
+  }
+  function feedback(m: Match) {
+    return !rated ? (
+      <Feedback
+        submit={(rating, reason) =>
+          run(async () => {
+            await call('/feedback', { meal: m.meal.id, rating, reason })
+            emit('feedback')
+            sent(true)
+            tell('Thank you for your feedback.')
+          })
+        }
+      />
+    ) : (
+      <p>Feedback saved.</p>
+    )
   }
   function book(v: Restaurant) {
     venue(v)
@@ -382,7 +400,8 @@ export default function App() {
   function details(item: Match) {
     meal(item)
     venue(item.restaurant)
-    go('Details')
+    emit('details')
+    popup('meal')
   }
   function restaurant(v: Restaurant) {
     venue(v)
@@ -410,7 +429,6 @@ export default function App() {
     'Compare',
     'Manage',
     'Restaurant',
-    'Details',
     'Chosen',
     'Game',
   ].includes(screen)
@@ -430,7 +448,56 @@ export default function App() {
   const compared = (screen === 'Explore' ? found : sessionMatches).filter((v) =>
     checked.includes(v.meal.id)
   )
-  function card(item: Match, explore = false) {
+  function route(item: Match) {
+    return (
+      <a
+        className="primary route"
+        href={directions(item.restaurant)}
+        rel="noreferrer"
+        target="_blank"
+        onClick={() => emit('directions')}
+      >
+        {' '}
+        <MapPin size={18} />
+        Get directions
+      </a>
+    )
+  }
+  function booking(item: Match) {
+    const count = (screen === 'Explore' ? filters.party : ctx.party) || 1
+    return bookable(item.restaurant) && item.restaurant.capacity >= count ? (
+      <button
+        className="outline"
+        onClick={() => {
+          meal(item)
+          guests(count)
+          book(item.restaurant)
+        }}
+      >
+        <CalendarDays size={18} />
+        Reserve a table
+      </button>
+    ) : null
+  }
+  function actions(item: Match, showDetails = true) {
+    return (
+      <div className="meal-actions">
+        {route(item)}
+        {booking(item)}
+        <div className="row spread">
+          {showDetails && (
+            <button className="text" onClick={() => details(item)}>
+              View details
+            </button>
+          )}
+          <button className="text" onClick={() => select(item)}>
+            Mark as chosen
+          </button>
+        </div>
+      </div>
+    )
+  }
+  function card(item: Match, explore = false, position?: number) {
     const id = item.meal.id
     return (
       <MealCard
@@ -438,8 +505,14 @@ export default function App() {
         m={item}
         fav={!!profile?.favorites.includes(id)}
         save={() => favorite(id)}
-        choose={() => select(item)}
-        details={() => details(item)}
+        actions={actions(item)}
+        badge={
+          position && position <= 3
+            ? position === 1
+              ? '#1 · Best match'
+              : '#' + position
+            : undefined
+        }
         restaurant={() => restaurant(item.restaurant)}
       >
         <div className="row spread tools">
@@ -607,7 +680,8 @@ export default function App() {
             cancel={back}
             choose={select}
             details={details}
-            reserve={(item) => (bookable(item.restaurant) ? reserve(item.restaurant) : null)}
+            reserve={booking}
+            directions={route}
             save={favorite}
             favorites={profile?.favorites ?? []}
           />
@@ -707,14 +781,15 @@ export default function App() {
             ) : (
               <>
                 <p>
-                  Demo menus · From {place} · Straight-line distance and estimated walking + prep
-                  time.{' '}
+                  Demo menus · From {place} · Walking + prep estimates exclude eating and returning.{' '}
                   <button className="text" onClick={() => go('Help')}>
                     How we match
                   </button>
                 </p>
-                <div className={result.quick ? 'solo' : 'grid'}>
-                  {sessionMatches.map((item) => card(item))}
+                <div className={result.quick ? 'solo' : 'grid shortlist'}>
+                  {sessionMatches.map((item, i) =>
+                    card(item, false, result.quick ? undefined : i + 1)
+                  )}
                 </div>
                 {result.more && (
                   <button
@@ -731,6 +806,14 @@ export default function App() {
         {screen === 'Explore' && (
           <>
             <h1>Explore meals</h1>
+            <MealTypes
+              value={filters}
+              change={(v) => {
+                filter(v)
+                number(0)
+                compare([])
+              }}
+            />
             <div className="row search">
               <label className="grow">
                 Search
@@ -768,7 +851,8 @@ export default function App() {
             </div>
             <Summary c={filters} />
             <p>
-              {found.length} demo meals · Straight-line distance from {place} · Times are estimates.
+              {found.length} demo meals · Straight-line distance from {place} · Estimates exclude
+              eating and returning.
             </p>
             {map && found[page * 6] && <MapView r={found[page * 6].restaurant} />}
             <div className="grid">
@@ -819,6 +903,7 @@ export default function App() {
               disabled={compared.length < 2}
               onClick={() => {
                 comparisonSet(compared)
+                emit('compared')
                 go('Compare')
               }}
             >
@@ -850,21 +935,19 @@ export default function App() {
                   <p>{a.meal.diet.join(', ') || 'No diet labels'}</p>
                   <p>{a.meal.ingredients.join(', ')}</p>
                   <p>{a.reason}</p>
-                  <button className="primary" onClick={() => select(a)}>
-                    Choose this option
-                  </button>
+                  {actions(a)}
                 </section>
               ))}
             </div>
           </>
         )}
-        {['Details', 'Chosen'].includes(screen) && m && (
+        {screen === 'Chosen' && m && (
           <>
-            <h1>{screen === 'Chosen' ? 'Meal chosen!' : m.meal.name}</h1>
+            <h1>Meal chosen!</h1>
             <div className="detail">
               <img src={photo(m.meal.photo)} alt={m.meal.name} />
               <div className="panel">
-                <h2>{screen === 'Chosen' ? m.meal.name : amd(m.meal.price)}</h2>
+                <h2>{m.meal.name}</h2>
                 <button className="text start" onClick={() => restaurant(m.restaurant)}>
                   {m.restaurant.name} · Restaurant details
                 </button>
@@ -872,36 +955,17 @@ export default function App() {
                   {amd(m.meal.price)} · {m.meal.prep} min prep
                 </b>
                 <p>{m.reason}</p>
-                {screen === 'Chosen' ? (
-                  <div className="row">
-                    {reserve(m.restaurant)}
-                    <a
-                      className="outline"
-                      href={directions(m.restaurant)}
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      Get directions
-                    </a>
-                  </div>
-                ) : (
-                  <>
-                    <p>{m.meal.description}</p>
-                    <p>Ingredients · {m.meal.ingredients.join(', ')}</p>
-                    <p>Diet · {m.meal.diet.join(', ') || 'No labels'}</p>
-                    <p>
-                      Allergens ·{' '}
-                      {m.meal.verified
-                        ? m.meal.allergens.join(', ') || 'None listed in the sample'
-                        : 'Unknown'}
-                      . Cross-contact is unverified.
-                    </p>
-                    <small>Demo menu · Updated {m.meal.updated} · Portion unknown</small>
-                    <button className="primary" onClick={() => select(m)}>
-                      Choose this option
-                    </button>
-                  </>
-                )}
+                <div className="row">
+                  {reserve(m.restaurant)}
+                  <a
+                    className="outline"
+                    href={directions(m.restaurant)}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    Get directions
+                  </a>
+                </div>
                 <div className="row">
                   <button className="text" onClick={() => favorite(m.meal.id)}>
                     <Heart />
@@ -922,21 +986,7 @@ export default function App() {
                 </div>
               </div>
             </div>
-            {screen === 'Chosen' &&
-              (!rated ? (
-                <Feedback
-                  submit={(rating, reason) =>
-                    run(async () => {
-                      await call('/feedback', { meal: m.meal.id, rating, reason })
-                      emit('feedback')
-                      sent(true)
-                      tell('Thank you for your feedback.')
-                    })
-                  }
-                />
-              ) : (
-                <p>Feedback saved.</p>
-              ))}
+            {feedback(m)}
           </>
         )}
         {screen === 'Restaurant' && r && (
@@ -1299,6 +1349,55 @@ export default function App() {
       </footer>
       {screen !== 'Home' && (
         <div className="demo">University demo · Fictional restaurants and bookings</div>
+      )}
+      {modal === 'saved' && m && (
+        <Dialog title="Meal chosen!" close={() => popup('')}>
+          <p>
+            {m.meal.name} · {m.restaurant.name} · {amd(m.meal.price)}
+          </p>
+          <div className="row">
+            {route(m)}
+            {booking(m)}
+          </div>
+          {feedback(m)}
+        </Dialog>
+      )}
+      {modal === 'meal' && m && (
+        <Dialog title={m.meal.name} close={() => popup('')}>
+          <button className="text" onClick={() => restaurant(m.restaurant)}>
+            {m.restaurant.name} · Restaurant details
+          </button>
+          <p>{m.meal.description}</p>
+          <p>Ingredients · {m.meal.ingredients.join(', ')}</p>
+          <p>Diet · {m.meal.diet.join(', ') || 'No labels'}</p>
+          <p>
+            Allergens ·{' '}
+            {m.meal.verified
+              ? m.meal.allergens.join(', ') || 'None listed in the sample'
+              : 'Unknown'}
+            . Cross-contact is unverified.
+          </p>
+          <p>
+            {amd(m.meal.price)} · {m.minutes - m.meal.prep} min walk + {m.meal.prep} min preparation
+          </p>
+          <small>Demo menu · Updated {m.meal.updated} · Portion unknown</small>
+          {actions(m, false)}
+          <button className="text" onClick={() => favorite(m.meal.id)}>
+            {profile?.favorites.includes(m.meal.id) ? 'Remove favorite' : 'Save meal'}
+          </button>
+          <button
+            className="text"
+            onClick={() =>
+              start('shortcut', {
+                ...ctx,
+                cravings: m.meal.tags,
+                exclude: [...(ctx.exclude || []), m.meal.id],
+              })
+            }
+          >
+            Find similar
+          </button>
+        </Dialog>
       )}
       {modal === 'location' && (
         <Location
